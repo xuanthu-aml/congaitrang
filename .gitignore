@@ -1,0 +1,20 @@
+# Compiled binaries
+CDKN/easm
+CDKN/do_truy_van
+CDKN/tien_ich
+CDKN/danh_gia_lab
+CDKN/so_sanh
+CDKN/rut_gon
+
+# Generated run outputs
+CDKN/easm_knowledge_graph.json
+CDKN/easm_knowledge_graph.cypher
+CDKN/easm_report.html
+CDKN/easm_report_gon.html
+CDKN/snapshot_curr.json
+CDKN/snapshot_prev.json
+CDKN/snapshot_diff.json
+CDKN/ketqua/
+
+# Original archive (source is tracked directly in CDKN/)
+CDKN.zip

@@ -1,0 +1,81 @@
+{
+ "targets": [
+  {
+   "organization": "Cong ty Lab",
+   "apex_domain": "lab.example",
+   "inventory": [
+    "www.lab.example",
+    "dev-cloud.lab.example",
+    "dev-cdn.lab.example",
+    "dev-rdp.lab.example",
+    "dev-wild.lab.example",
+    "shop.lab.example"
+   ],
+   "wildcard_ips": [
+    "203.0.113.40"
+   ],
+   "discovered_subdomains": [
+    "old-crm.lab.example",
+    "staging-new.lab.example"
+   ],
+   "dns_records": [
+    {
+     "fqdn": "www.lab.example",
+     "type": "A",
+     "value": "203.0.113.5"
+    },
+    {
+     "fqdn": "dev-cloud.lab.example",
+     "type": "A",
+     "value": "203.0.113.10"
+    },
+    {
+     "fqdn": "dev-cdn.lab.example",
+     "type": "A",
+     "value": "203.0.113.20"
+    },
+    {
+     "fqdn": "dev-rdp.lab.example",
+     "type": "A",
+     "value": "203.0.113.30"
+    },
+    {
+     "fqdn": "dev-wild.lab.example",
+     "type": "A",
+     "value": "203.0.113.40"
+    },
+    {
+     "fqdn": "shop.lab.example",
+     "type": "CNAME",
+     "value": "lab-shop.herokuapp.com"
+    },
+    {
+     "fqdn": "staging-new.lab.example",
+     "type": "A",
+     "value": "203.0.113.50"
+    }
+   ],
+   "ip_to_asn": {
+    "203.0.113.5": "AS13335 Cloudflare",
+    "203.0.113.10": "AS16509 Amazon",
+    "203.0.113.20": "AS13335 Cloudflare",
+    "203.0.113.30": "AS16509 Amazon",
+    "203.0.113.40": "AS16509 Amazon",
+    "203.0.113.50": "AS16509 Amazon"
+   },
+   "passive_services": [
+    {
+     "ip": "203.0.113.30",
+     "port": 3389,
+     "service": "rdp"
+    }
+   ],
+   "breaches": [
+    {
+     "email": "nv@lab.example",
+     "breach": "LabBreach1"
+    }
+   ]
+  }
+ ]
+}

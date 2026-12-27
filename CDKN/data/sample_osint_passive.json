@@ -1,0 +1,16 @@
+{
+  "targets": [{
+    "organization": "Demo Org",
+    "apex_domain": "example.com",
+    "emails": [{"address": "info@example.com"}],
+    "documents": [
+      {"url": "https://example.com/files/brochure.pdf"},
+      {"url": "https://example.com/old/backup-config.zip"}
+    ],
+    "breaches": [
+      {"email": "admin@example.com", "breach": "DemoBreachA"},
+      {"email": "admin@example.com", "breach": "DemoBreachB"}
+    ],
+    "code_exposures": [{"url": "https://github.com/demo/repo/blob/main/settings.py", "keyword": "password"}]
+  }]
+}

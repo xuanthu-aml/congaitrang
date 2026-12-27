@@ -1,0 +1,12 @@
+{
+  "targets": [{
+    "organization": "Acunetix Test Sites",
+    "apex_domain": "vulnweb.com",
+    "discovered_subdomains": [
+      "testphp.vulnweb.com",
+      "testasp.vulnweb.com",
+      "testaspnet.vulnweb.com",
+      "testhtml5.vulnweb.com"
+    ]
+  }]
+}
