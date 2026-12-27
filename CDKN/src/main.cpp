@@ -1,4 +1,5 @@
 // main.cpp - Điều phối: trinh sát -> dựng bản đồ -> chấm rủi ro -> xuất kết quả
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -10,7 +11,39 @@
 #include "report/html_report.hpp"
 #include "snapshot/snapshot_manager.hpp"
 
+// Nạp biến môi trường từ file .env (nếu có); không ghi đè biến đã export sẵn trong shell
+static void load_dotenv(const std::string& path = ".env") {
+    std::ifstream ifs(path);
+    if (!ifs.is_open()) return;
+    std::string line;
+    while (std::getline(ifs, line)) {
+        auto trim = [](std::string s) {
+            size_t a = s.find_first_not_of(" \t\r\n");
+            if (a == std::string::npos) return std::string();
+            return s.substr(a, s.find_last_not_of(" \t\r\n") - a + 1);
+        };
+        line = trim(line);
+        if (line.empty() || line[0] == '#') continue;
+        if (line.rfind("export ", 0) == 0) line = trim(line.substr(7));
+        size_t eq = line.find('=');
+        if (eq == std::string::npos) continue;
+        std::string key = trim(line.substr(0, eq));
+        std::string val = trim(line.substr(eq + 1));
+        if (val.size() >= 2 && ((val.front() == '"' && val.back() == '"') ||
+                                (val.front() == '\'' && val.back() == '\''))) {
+            val = val.substr(1, val.size() - 2);
+        }
+        if (key.empty() || val.empty()) continue;
+#ifdef _WIN32
+        if (!std::getenv(key.c_str())) _putenv_s(key.c_str(), val.c_str());
+#else
+        setenv(key.c_str(), val.c_str(), 0);
+#endif
+    }
+}
+
 int main(int argc, char* argv[]) {
+    load_dotenv(".env");
     std::string input_json = "data/sample_osint_passive.json";
     std::string prev_snapshot = "snapshot_prev.json";
     std::string curr_snapshot = "snapshot_curr.json";

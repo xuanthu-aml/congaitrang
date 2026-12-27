@@ -83,6 +83,20 @@ bash scripts/kichban.sh 1
 ./do_truy_van easm_knowledge_graph.json
 ```
 
+### Cấu hình 3 API key tùy chọn (`--online-emails`, `--online-leaks`, `--online-code`)
+
+Hệ thống tự động nạp file `CDKN/.env` khi chạy (không ghi đè biến môi trường đã `export`). Các nguồn `--online-ct`, `--online-dns`, `--online-ports` và `--online-docs` hoạt động **không cần API key**. Nếu muốn dùng thêm 3 nguồn còn lại:
+
+```bash
+cd CDKN
+cp .env.example .env
+# Điền key cá nhân vào .env (không commit file .env lên Git)
+```
+
+- `HUNTER_API_KEY` (`--online-emails`, có gói free): https://hunter.io/api-keys
+- `HIBP_API_KEY` (`--online-leaks`, trả phí + chỉ domain đã xác minh): https://haveibeenpwned.com/API/Key
+- `GITHUB_TOKEN` (`--online-code`, miễn phí): https://github.com/settings/tokens
+
 ---
 
 ## Gợi ý nội dung đưa vào mục "Hướng phát triển" trong báo cáo

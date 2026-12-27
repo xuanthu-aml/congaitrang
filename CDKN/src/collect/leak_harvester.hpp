@@ -102,7 +102,7 @@ public:
     static std::vector<std::string> fetch_hunter_emails(const std::string& domain) {
         std::vector<std::string> out;
         std::string key = env("HUNTER_API_KEY");
-        if (key.empty()) { std::cerr << "[WARN] Thiếu HUNTER_API_KEY\n"; return out; }
+        if (key.empty()) { ++Utils::source_failures(); std::cerr << "[WARN] Thiếu HUNTER_API_KEY (export hoặc đặt trong .env)\n"; return out; }
         std::string body = http_get("Hunter",
             "https://api.hunter.io/v2/domain-search?domain=" + url_encode(domain) + "&limit=10",
             {"X-API-KEY: " + key});
@@ -120,7 +120,7 @@ public:
     static std::map<std::string, std::vector<std::string>> fetch_hibp_domain(const std::string& domain) {
         std::map<std::string, std::vector<std::string>> out;
         std::string key = env("HIBP_API_KEY");
-        if (key.empty()) { std::cerr << "[WARN] Thiếu HIBP_API_KEY\n"; return out; }
+        if (key.empty()) { ++Utils::source_failures(); std::cerr << "[WARN] Thiếu HIBP_API_KEY (export hoặc đặt trong .env)\n"; return out; }
         std::string body = http_get("HIBP",
             "https://haveibeenpwned.com/api/v3/breacheddomain/" + url_encode(domain),
             {"hibp-api-key: " + key});
@@ -138,7 +138,7 @@ public:
     static std::vector<std::pair<std::string, std::string>> fetch_github_code(const std::string& domain) {
         std::vector<std::pair<std::string, std::string>> out;  // (url, keyword)
         std::string token = env("GITHUB_TOKEN");
-        if (token.empty()) { std::cerr << "[WARN] Thiếu GITHUB_TOKEN\n"; return out; }
+        if (token.empty()) { ++Utils::source_failures(); std::cerr << "[WARN] Thiếu GITHUB_TOKEN (export hoặc đặt trong .env)\n"; return out; }
         for (const std::string kw : {"password", "api_key", "secret"}) {
             std::string body = http_get("GitHub",
                 "https://api.github.com/search/code?per_page=20&q=" + url_encode("\"" + domain + "\" " + kw),

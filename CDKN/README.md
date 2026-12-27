@@ -19,6 +19,21 @@ Nạp đồ thị vào Neo4j (nếu cài Neo4j):
 cypher-shell < easm_knowledge_graph.cypher
 ```
 
+### Cấu hình API key (tùy chọn)
+
+Các cờ `--online-ct`, `--online-dns`, `--online-ports` (Shodan InternetDB) và `--online-docs` chạy **miễn phí, không cần API key**. Riêng 3 nguồn sau cần điền key cá nhân (sao chép `.env.example` thành `.env`, hoặc `export` biến môi trường):
+
+```bash
+cp .env.example .env
+# Điền HUNTER_API_KEY / HIBP_API_KEY / GITHUB_TOKEN vào .env (file .env đã được gitignore)
+```
+
+| Cờ dòng lệnh | Biến môi trường | Nơi lấy key |
+|---|---|---|
+| `--online-emails` | `HUNTER_API_KEY` | https://hunter.io/api-keys (có gói miễn phí) |
+| `--online-leaks` | `HIBP_API_KEY` | https://haveibeenpwned.com/API/Key (trả phí, chỉ domain đã xác minh) |
+| `--online-code` | `GITHUB_TOKEN` | https://github.com/settings/tokens (miễn phí, quyền đọc public) |
+
 | Thư mục | Module |
 |---|---|
 | `src/core` | Kiểu dữ liệu (ontology), tiện ích, chuẩn hóa thực thể |

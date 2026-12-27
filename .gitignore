@@ -16,5 +16,10 @@ CDKN/snapshot_prev.json
 CDKN/snapshot_diff.json
 CDKN/ketqua/
 
+# Local secrets and generated videos
+.env
+CDKN/.env
+*.mp4
+
 # Original archive (source is tracked directly in CDKN/)
 CDKN.zip

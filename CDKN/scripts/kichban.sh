@@ -3,7 +3,7 @@
 #   bash scripts/kichban.sh        chạy cả 3
 #   bash scripts/kichban.sh 2      chỉ kịch bản 2
 #   bash scripts/kichban.sh 1 3    kịch bản 1 và 3
-ONLINE=${ONLINE-"--online-ct --online-dns --online-docs"}
+ONLINE=${ONLINE-"--online-ct --online-dns --online-ports --online-docs"}
 ONLINE_CHUNG=${ONLINE_CHUNG-"--online-ct --online-dns"}   # map chung: bỏ tài liệu cho đỡ nặng
 VIEWER=${VIEWER-firefox}
 CONGTY="pinterest shopify spotify"
