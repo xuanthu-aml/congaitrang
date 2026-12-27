@@ -72,15 +72,21 @@ cd CDKN
 make clean && make
 ./easm --help
 
-# Chạy kịch bản mẫu (offline + Snapshot Diff)
-bash scripts/kichban.sh 1
+# Chạy 3 kịch bản thực nghiệm (kết quả lưu vào ketqua/ và ketqua/tong_hop.csv)
+bash scripts/kichban.sh 1        # Kịch bản 1: Dữ liệu mẫu offline (sample, kichban_ruiro, kichban_T1 + Snapshot Diff)
+bash scripts/kichban.sh 2        # Kịch bản 2: Acunetix (vulnweb.com online: CT, DNS, InternetDB, Wayback)
+bash scripts/kichban.sh 3        # Kịch bản 3: Thực tế (pinterest, shopify, spotify + map gộp chung_3_cong_ty)
+bash scripts/kichban.sh          # Chạy cả 3 kịch bản một lượt
+# Mẹo: thêm NO_PAUSE=1 VIEWER="" để chạy tự động không mở trình duyệt/không dừng chờ Enter;
+#      hoặc ONLINE="--online-dns --online-ports" nếu crt.sh/Wayback bị chậm.
 
-# Chạy thu thập thụ động online (ví dụ trên vulnweb.com)
+# Chạy lẻ thu thập thụ động online (ví dụ trên vulnweb.com)
 ./easm --input data/target_vulnweb.json --online-ct --online-dns --online-ports
 
-# Đánh giá lab và đo hiệu năng truy vấn
+# Đánh giá lab, đo hiệu năng truy vấn và rút gọn map
 ./danh_gia_lab
 ./do_truy_van easm_knowledge_graph.json
+./rut_gon ketqua/kichban_T1/easm_report.html
 ```
 
 ### Cấu hình 3 API key tùy chọn (`--online-emails`, `--online-leaks`, `--online-code`)
